@@ -1,0 +1,42 @@
+@startuml
+title Luồng Upload Tài Liệu
+
+|Người dùng|
+start
+:Chọn notebook hiện có;
+:Chọn file từ máy trạm;
+
+|Frontend (Streamlit)|
+:Gửi POST /api/notebooks/{id}/documents;
+
+|Backend (FastAPI)|
+:Xác thực notebook tồn tại;
+:Chuẩn hóa tên file\nvà tạo phiên bản (nếu trùng tên);
+:Lưu file vào data/uploads/<id>;
+
+|DocumentLoader|
+:Đọc nội dung tài liệu;
+if ("Đọc nội dung thành công?" == "Có") then (Có)
+
+  |Backend (FastAPI)|
+  :Tạo bản ghi Document và DocumentChunks;
+  :Sinh danh sách chunk;
+
+  |Embedding Manager|
+  :Sinh embeddings cho từng chunk;
+  :Lưu vector + metadata vào FAISS;
+
+  |Backend (FastAPI)|
+  :Cập nhật trạng thái embedding = completed;
+  :Trả phản hồi thành công cho frontend;
+  stop
+
+else (Lỗi)
+
+  |Backend (FastAPI)|
+  :Xóa file vừa lưu;
+  :Trả lỗi "Failed to load document";
+  stop
+
+endif
+@enduml

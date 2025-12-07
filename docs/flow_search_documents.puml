@@ -1,0 +1,28 @@
+@startuml
+title Luồng Tìm Kiếm Tài Liệu
+
+|Người dùng|
+start
+:Nhập truy vấn tìm kiếm;
+:Nhấn nút Search;
+
+|Frontend (Streamlit)|
+:Gửi POST /api/search\n(query, notebook_id, limit);
+
+|Backend (FastAPI)|
+:Tiền xử lý tham số (limit, notebook_id);
+
+|Embedding Manager|
+:Sinh embedding cho truy vấn;
+:Truy vấn FAISS lấy top-k vector;
+:Lọc kết quả theo notebook (nếu có);
+
+|Backend (FastAPI)|
+:Đóng gói kết quả\n(content, filename, score);
+:Trả JSON response;
+
+|Frontend (Streamlit)|
+:Hiển thị danh sách kết quả,\nscore và nội dung trích đoạn;
+
+stop
+@enduml

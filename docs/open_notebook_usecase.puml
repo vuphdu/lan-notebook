@@ -1,0 +1,51 @@
+@startuml
+left to right direction
+skinparam usecase {
+  BackgroundColor #fefefe
+  BorderColor #2c3e50
+  ArrowColor #2c3e50
+  ActorBorderColor #2c3e50
+  ActorFontColor #2c3e50
+  FontName Arial
+}
+
+actor "Nhà nghiên cứu" as Researcher
+actor "Quản trị hệ thống" as Admin
+
+rectangle "Open Notebook LAN" as System {
+  usecase "Quản lý Notebook" as UC_Notebook
+  usecase "Tạo Notebook" as UC_CreateNotebook
+  usecase "Xóa Notebook" as UC_DeleteNotebook
+  usecase "Xem danh sách Notebook" as UC_ListNotebook
+  usecase "Upload tài liệu" as UC_UploadDocument
+  usecase "Xử lý tài liệu" as UC_ProcessDocument
+  usecase "Sinh embeddings" as UC_GenerateEmbedding
+  usecase "Chat với AI" as UC_Chat
+  usecase "Truy hồi context\n(tài liệu liên quan)" as UC_RetrieveContext
+  usecase "Sinh câu trả lời" as UC_GenerateResponse
+  usecase "Tìm kiếm tài liệu" as UC_Search
+  usecase "Kiểm tra sức khỏe hệ thống" as UC_Health
+  usecase "Cấu hình model" as UC_ConfigModel
+}
+
+Researcher --> UC_Notebook
+Researcher --> UC_UploadDocument
+Researcher --> UC_Chat
+Researcher --> UC_Search
+
+UC_Notebook --> UC_CreateNotebook : <<include>>
+UC_Notebook --> UC_DeleteNotebook : <<include>>
+UC_Notebook --> UC_ListNotebook : <<include>>
+
+UC_UploadDocument --> UC_ProcessDocument : <<include>>
+UC_ProcessDocument --> UC_GenerateEmbedding : <<include>>
+
+UC_Chat --> UC_RetrieveContext : <<include>>
+UC_Chat --> UC_GenerateResponse : <<include>>
+
+Admin --> UC_ConfigModel
+Admin --> UC_Health
+
+UC_ConfigModel --> UC_GenerateEmbedding : <<extend>>
+
+@enduml

@@ -1,0 +1,34 @@
+@startuml
+title Luồng Chat Với AI
+
+|Người dùng|
+start
+:Nhập câu hỏi trong tab Chat;
+
+|Frontend (Streamlit)|
+:Hiển thị message của user;
+:Gửi yêu cầu streaming\nGET /api/chat/stream/{chat_id};
+
+|Backend (FastAPI)|
+:Lưu ChatMessage (role=user);
+
+|Embedding Manager|
+:Tạo embedding cho câu hỏi;
+:Truy vấn FAISS lấy top-k chunk;
+
+|Backend (FastAPI)|
+:Lắp ghép system prompt,\ncontext và câu hỏi;
+
+|LLM Manager|
+:Sinh phản hồi (streaming);
+
+|Backend (FastAPI)|
+:Gửi từng chunk text về frontend;
+:Ghép kết quả cuối,\nlưu ChatMessage (role=assistant)\n+kèm context_used;
+
+|Frontend (Streamlit)|
+:Cập nhật giao diện theo từng chunk;
+:Sau khi stream xong, gọi GET /api/chats/{id}/messages\nđể đồng bộ lịch sử;
+
+stop
+@enduml

@@ -1,0 +1,25 @@
+@startuml
+title Luồng Sinh Embedding Cho Từng Chunk
+
+|Backend API|
+start
+:Nhận kết quả chunk từ DocumentProcessor;
+:Gọi EmbeddingManager.add_documents(chunks, metadata);
+
+|EmbeddingManager|
+:encode(list chunks) -> matrix;
+
+|SentenceTransformer|
+:Chuyển từng chunk thành vector 384 chiều (mặc định);
+:Trả về ma trận embedding;
+
+|EmbeddingManager|
+:Thêm embeddings vào FAISS index;
+:Lưu metadata tương ứng (document_id, chunk_index, content...);
+:Ghi FAISS index + metadata xuống đĩa;
+:Thông báo hoàn thành;
+
+|Backend API|
+:Cập nhật trạng thái embedding của Document = completed;
+stop
+@enduml
