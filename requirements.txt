@@ -10,7 +10,7 @@ llama-cpp-python>=0.3.2  # For .gguf models
 transformers==4.46.2  # For HuggingFace models
 torch==2.5.1  # For transformers backend
 accelerate==1.1.1  # For model optimization
-sentencepiece==0.2.0  # For tokenization
+sentencepiece==0.2.1  # For tokenization
 
 # Embeddings & Vector Search
 sentence-transformers==3.3.1
