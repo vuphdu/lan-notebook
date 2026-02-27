@@ -18,7 +18,7 @@ faiss-cpu==1.9.0  # Vector database
 chromadb==0.5.20  # Alternative vector DB
 
 # Document Processing
-pypdf==5.1.0
+pypdf==6.7.3
 python-docx==1.1.2
 beautifulsoup4==4.12.3
 markdown==3.7
